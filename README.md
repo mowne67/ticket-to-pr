@@ -20,29 +20,29 @@ It pushes, opens the PR or merges only when you ask for that.
 
 Connectors for your ticket tracker, chat and product analytics are optional, and so is a browser tool for UI screenshots. The skill works from whatever is connected and names what is missing.
 
-In Claude Code, install the two required plugins like this:
-
-```bash
-claude plugin install mattpocock-skills@claude-plugins-official
-claude plugin install superpowers@claude-plugins-official
-```
-
 ## Install
 
-With the skills installer, for any agent:
-
-```bash
-npx skills@latest add mowne67/ticket-to-pr
-```
-
-As a Claude Code plugin:
+As a Claude Code plugin. This also installs the two required plugins.
 
 ```bash
 claude plugin marketplace add mowne67/ticket-to-pr
 claude plugin install ticket-to-pr@ticket-to-pr
 ```
 
-Or copy `skills/ticket-to-pr/SKILL.md` into `~/.claude/skills/ticket-to-pr/`.
+If the install warns that a dependency was not installed, add the official marketplace and run the install again:
+
+```bash
+claude plugin marketplace add anthropics/claude-plugins-official
+claude plugin install ticket-to-pr@ticket-to-pr
+```
+
+With the skills installer, for any agent. This route installs only this skill, so add the two required repos as well:
+
+```bash
+npx skills@latest add mowne67/ticket-to-pr
+npx skills@latest add mattpocock/skills
+npx skills@latest add obra/superpowers
+```
 
 ## Use
 

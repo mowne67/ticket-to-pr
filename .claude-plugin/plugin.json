@@ -1,11 +1,15 @@
 {
   "name": "ticket-to-pr",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Take a ticket from the ask to a verified, reviewed PR draft.",
   "author": {
     "name": "Mownetharan",
     "url": "https://github.com/mowne67"
   },
   "repository": "https://github.com/mowne67/ticket-to-pr",
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": [
+    "mattpocock-skills@claude-plugins-official",
+    "superpowers@claude-plugins-official"
+  ]
 }

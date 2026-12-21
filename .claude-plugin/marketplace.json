@@ -3,6 +3,9 @@
   "owner": {
     "name": "Mownetharan"
   },
+  "allowCrossMarketplaceDependenciesOn": [
+    "claude-plugins-official"
+  ],
   "plugins": [
     {
       "name": "ticket-to-pr",
