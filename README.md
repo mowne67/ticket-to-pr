@@ -14,35 +14,26 @@ It pushes, opens the PR or merges only when you ask for that.
 
 ## Requirements
 
-- An agent that reads skills, such as Claude Code.
-- [mattpocock/skills](https://github.com/mattpocock/skills) for `tdd`, `diagnosing-bugs`, `codebase-design` and `pr`.
-- [obra/superpowers](https://github.com/obra/superpowers) for `requesting-code-review`.
+An agent that reads skills, such as Claude Code. Nothing else needs installing. The reference the steps rely on ships inside the skill folder.
 
 Connectors for your ticket tracker, chat and product analytics are optional, and so is a browser tool for UI screenshots. The skill works from whatever is connected and names what is missing.
 
 ## Install
 
-As a Claude Code plugin. This also installs the two required plugins.
+With the skills installer, for any agent:
+
+```bash
+npx skills@latest add mowne67/ticket-to-pr
+```
+
+As a Claude Code plugin:
 
 ```bash
 claude plugin marketplace add mowne67/ticket-to-pr
 claude plugin install ticket-to-pr@ticket-to-pr
 ```
 
-If the install warns that a dependency was not installed, add the official marketplace and run the install again:
-
-```bash
-claude plugin marketplace add anthropics/claude-plugins-official
-claude plugin install ticket-to-pr@ticket-to-pr
-```
-
-With the skills installer, for any agent. This route installs only this skill, so add the two required repos as well:
-
-```bash
-npx skills@latest add mowne67/ticket-to-pr
-npx skills@latest add mattpocock/skills
-npx skills@latest add obra/superpowers
-```
+Or copy the whole `skills/ticket-to-pr/` folder into `~/.claude/skills/`.
 
 ## Use
 
@@ -57,8 +48,14 @@ To stop early, name the endpoint. For example, `/ticket-to-pr ABC-123 plan only`
 
 ## Credits
 
-The structure follows Matt Pocock's skills. The build and PR steps call his skills, and the review step calls superpowers.
+The structure follows Matt Pocock's skills, and most of the reference inside `skills/ticket-to-pr/vendor/` is his work.
+
+- The bug diagnosis loop, the TDD rules, the module design vocabulary and the PR body template are copied from [mattpocock/skills](https://github.com/mattpocock/skills).
+- The reviewer prompt, with its Critical / Important / Minor grading, is copied from [obra/superpowers](https://github.com/obra/superpowers).
+- The PR body's menu of visuals comes from Dex Horthy's `show-me` skill at [humanlayer/skills](https://github.com/humanlayer/skills), by way of Matt Pocock's `pr` skill.
+
+[NOTICE.md](skills/ticket-to-pr/vendor/NOTICE.md) lists every copied file, its source commit, what was changed and its license.
 
 ## License
 
-MIT
+MIT for this repository's own files. The copied files in `skills/ticket-to-pr/vendor/` keep their original MIT licenses, reproduced in the notice file.
